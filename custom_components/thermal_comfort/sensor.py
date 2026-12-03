@@ -922,6 +922,7 @@ class DeviceThermalComfort:
             manufacturer=DEFAULT_NAME,
             model="Virtual Device",
         )
+        self._device_name = name
         self.extra_state_attributes = {}
         self._temperature_entity = temperature_entity
         self._humidity_entity = humidity_entity
@@ -1072,9 +1073,16 @@ class DeviceThermalComfort:
             self._unsubscribers.pop()()
 
     async def _set_version(self):
-        self._device_info["sw_version"] = (
-            await async_get_custom_components(self.hass)
-        )[DOMAIN].version.string
+        version = (await async_get_custom_components(self.hass))[DOMAIN].version.string
+        # Item assignment on DeviceInfo is deprecated (it is a dataclass in recent
+        # Home Assistant versions), so build a new DeviceInfo that includes sw_version.
+        self._device_info = DeviceInfo(
+            identifiers={(DOMAIN, self.unique_id)},
+            name=self._device_name,
+            manufacturer=DEFAULT_NAME,
+            model="Virtual Device",
+            sw_version=version,
+        )
 
     async def temperature_state_listener(self, event):
         """Handle temperature device state changes."""
@@ -1825,7 +1833,7 @@ class DeviceThermalComfort:
     @property
     def name(self) -> str:
         """Return the name."""
-        return self._device_info["name"]
+        return self._device_name
 
 
 def _attribute_temperature_unit(hass: HomeAssistant, state) -> str:
