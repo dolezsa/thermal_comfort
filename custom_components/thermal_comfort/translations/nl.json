@@ -10,7 +10,9 @@
       "outdoor_humidity_not_found": "Buitenluchtvochtigheidssensor niet gevonden",
       "outdoor_incomplete": "Kies zowel de buitentemperatuur- als de buitenluchtvochtigheidssensor, of geen van beide",
       "outdoor_same_as_indoor": "De buitensensoren moeten anders zijn dan de binnensensoren",
-      "wind_speed_not_found": "Windsnelheidssensor niet gevonden"
+      "wind_speed_not_found": "Windsnelheidssensor niet gevonden",
+      "pressure_unit_invalid": "De eenheid van de luchtdruksensor is geen drukeenheid die Home Assistant kent, zoals hPa of mbar. Een templatesensor kan de waarde omrekenen",
+      "wind_speed_unit_invalid": "De eenheid van de windsnelheidssensor is geen snelheidseenheid die Home Assistant kent, zoals km/h of m/s. Een templatesensor kan de waarde omrekenen"
     },
     "step": {
       "init": {
@@ -65,7 +67,9 @@
       "outdoor_humidity_not_found": "Buitenluchtvochtigheidssensor niet gevonden",
       "outdoor_incomplete": "Kies zowel de buitentemperatuur- als de buitenluchtvochtigheidssensor, of geen van beide",
       "outdoor_same_as_indoor": "De buitensensoren moeten anders zijn dan de binnensensoren",
-      "wind_speed_not_found": "Windsnelheidssensor niet gevonden"
+      "wind_speed_not_found": "Windsnelheidssensor niet gevonden",
+      "pressure_unit_invalid": "De eenheid van de luchtdruksensor is geen drukeenheid die Home Assistant kent, zoals hPa of mbar. Een templatesensor kan de waarde omrekenen",
+      "wind_speed_unit_invalid": "De eenheid van de windsnelheidssensor is geen snelheidseenheid die Home Assistant kent, zoals km/h of m/s. Een templatesensor kan de waarde omrekenen"
     },
     "step": {
       "user": {
