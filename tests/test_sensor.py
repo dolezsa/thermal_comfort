@@ -368,15 +368,39 @@ async def test_dew_point_perception(hass, start_ha):
 async def test_frost_point(hass, start_ha):
     """Test if frost point is calculated correctly."""
     assert get_sensor(hass, SensorType.FROST_POINT) is not None
-    assert get_sensor(hass, SensorType.FROST_POINT).state == "10.4218508495602"
+    assert get_sensor(hass, SensorType.FROST_POINT).state == "12.0842953209461"
 
     hass.states.async_set("sensor.test_temperature_sensor", "15.0")
     await hass.async_block_till_done()
-    assert get_sensor(hass, SensorType.FROST_POINT).state == "2.72509864924086"
+    assert get_sensor(hass, SensorType.FROST_POINT).state == "4.10735374003053"
 
     hass.states.async_set("sensor.test_humidity_sensor", "25.0")
     await hass.async_block_till_done()
-    assert get_sensor(hass, SensorType.FROST_POINT).state == "-6.8126182274957"
+    assert get_sensor(hass, SensorType.FROST_POINT).state == "-4.30481696434725"
+
+
+@pytest.mark.parametrize(*DEFAULT_TEST_SENSORS)
+@pytest.mark.parametrize(
+    ("temperature", "humidity"), [(20.0, 20.0), (5.0, 60.0), (0.0, 80.0), (-10.0, 60.0)]
+)
+async def test_frost_point_is_saturation_over_ice(
+    hass, start_ha, temperature, humidity
+):
+    """Test that the air is saturated over ice at the frost point."""
+    hass.states.async_set("sensor.test_temperature_sensor", str(temperature))
+    hass.states.async_set("sensor.test_humidity_sensor", str(humidity))
+    await hass.async_block_till_done()
+
+    dew_point = float(get_sensor(hass, SensorType.DEW_POINT).state)
+    frost_point = float(get_sensor(hass, SensorType.FROST_POINT).state)
+    vapor_pressure = (
+        humidity / 100 * _saturation_vapor_pressure_ashrae(temperature, over_water=True)
+    )
+    assert _saturation_vapor_pressure_ashrae(frost_point) == pytest.approx(
+        vapor_pressure, rel=0.005
+    )
+    # below 0°C the frost point is always above the dew point
+    assert dew_point < frost_point < 0
 
 
 @pytest.mark.parametrize(*DEFAULT_TEST_SENSORS)
@@ -386,7 +410,7 @@ async def test_frost_risk(hass, start_ha):
     assert get_sensor(hass, SensorType.FROST_RISK).state == FrostRisk.NONE
     assert (
         get_sensor(hass, SensorType.FROST_RISK).attributes[ATTR_FROST_POINT]
-        == 10.421850849560201
+        == 12.084295320946069
     )
 
     hass.states.async_set("sensor.test_temperature_sensor", "0")
@@ -395,16 +419,16 @@ async def test_frost_risk(hass, start_ha):
     assert get_sensor(hass, SensorType.FROST_RISK).state == FrostRisk.LOW
     assert (
         get_sensor(hass, SensorType.FROST_RISK).attributes[ATTR_FROST_POINT]
-        == -7.346077951913912
+        == -6.520489228944143
     )
 
     hass.states.async_set("sensor.test_temperature_sensor", "4.0")
-    hass.states.async_set("sensor.test_humidity_sensor", "80.65")
+    hass.states.async_set("sensor.test_humidity_sensor", "78.2")
     await hass.async_block_till_done()
     assert get_sensor(hass, SensorType.FROST_RISK).state == FrostRisk.MEDIUM
     assert (
         get_sensor(hass, SensorType.FROST_RISK).attributes[ATTR_FROST_POINT]
-        == 0.4945717077964673
+        == 0.48695587556159126
     )
 
     hass.states.async_set("sensor.test_temperature_sensor", "1.0")
@@ -413,7 +437,7 @@ async def test_frost_risk(hass, start_ha):
     assert get_sensor(hass, SensorType.FROST_RISK).state == FrostRisk.HIGH
     assert (
         get_sensor(hass, SensorType.FROST_RISK).attributes[ATTR_FROST_POINT]
-        == -0.5732593367861227
+        == -0.40056859698421476
     )
 
 
