@@ -1467,11 +1467,13 @@ class DeviceThermalComfort:
 
     @compute_once_lock(SensorType.FROST_POINT)
     async def frost_point(self) -> float:
-        """Frost Point <https://pon.fr/dzvents-alerte-givre-et-calcul-humidite-absolue/>."""
-        dewpoint = await self.dew_point()
-        T = self._temperature + 273.15
-        Td = dewpoint + 273.15
-        return (Td + (2671.02 / ((2954.61 / T) + 2.193665 * math.log(T) - 13.3448)) - T) - 273.15
+        """Frost Point <https://pon.fr/dzvents-alerte-givre-et-calcul-humidite-absolue/>.
+
+        The temperature at which the vapor pressure of the air saturates over
+        ice. It depends on the dew point only, not on the air temperature.
+        """
+        Td = await self.dew_point() + 273.15
+        return 2671.02 / ((2954.61 / Td) + 2.193665 * math.log(Td) - 13.3448) - 273.15
 
     @compute_once_lock(SensorType.FROST_RISK)
     async def frost_risk(self) -> (FrostRisk, dict):
