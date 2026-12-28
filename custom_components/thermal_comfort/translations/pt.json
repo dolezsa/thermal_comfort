@@ -2,21 +2,50 @@
   "options": {
     "error": {
       "temperature_not_found": "Sensor de temperatura não encontrado",
-      "humidity_not_found": "Sensor de humidade não encontrado"
+      "humidity_not_found": "Sensor de humidade não encontrado",
+      "pressure_not_found": "Sensor de pressão não encontrado",
+      "temperature_attribute_not_found": "A origem da temperatura não tem nenhum atributo com este nome; consulte as opções avançadas",
+      "humidity_attribute_not_found": "A origem da humidade não tem nenhum atributo com este nome; consulte as opções avançadas",
+      "outdoor_temperature_not_found": "Sensor de temperatura exterior não encontrado",
+      "outdoor_humidity_not_found": "Sensor de humidade exterior não encontrado",
+      "outdoor_incomplete": "É preciso escolher os dois sensores exteriores, de temperatura e de humidade, ou nenhum",
+      "outdoor_same_as_indoor": "Os sensores exteriores têm de ser diferentes dos sensores interiores",
+      "wind_speed_not_found": "Sensor de velocidade do vento não encontrado",
+      "pressure_unit_invalid": "A unidade do sensor de pressão não é uma unidade de pressão conhecida pelo Home Assistant, como hPa ou mbar. Um sensor de modelo (template) pode convertê-la",
+      "wind_speed_unit_invalid": "A unidade do sensor de velocidade do vento não é uma unidade de velocidade conhecida pelo Home Assistant, como km/h ou m/s. Um sensor de modelo (template) pode convertê-la"
     },
     "step": {
       "init": {
         "title": "Definições de Conforto Térmico",
         "data": {
+          "name": "Nome do dispositivo",
           "temperature_sensor": "Sensor de Temperatura",
-          "humidity_sensor": "Sensor de Humidade"
+          "humidity_sensor": "Sensor de Humidade",
+          "outdoor_temperature_sensor": "Sensor de temperatura exterior (opcional)",
+          "outdoor_humidity_sensor": "Sensor de humidade exterior (opcional)",
+          "pressure_sensor": "Sensor de pressão (opcional)",
+          "wind_speed_sensor": "Sensor de velocidade do vento (opcional)"
+        },
+        "data_description": {
+          "name": "Usado como nome do dispositivo e como prefixo dos nomes dos sensores, por exemplo o nome da divisão.",
+          "outdoor_temperature_sensor": "Juntamente com o sensor de humidade exterior, são criados os sensores que comparam a divisão com o ar exterior: o excesso de humidade e os sensores de ventilação. Pode ser usada uma entidade de meteorologia.",
+          "outdoor_humidity_sensor": "Juntamente com o sensor de temperatura exterior, são criados os sensores que comparam a divisão com o ar exterior. Pode ser usada uma entidade de meteorologia.",
+          "wind_speed_sensor": "O vento no local dos sensores de temperatura e humidade acima, ou seja, no exterior. Com ele são calculados o arrefecimento pelo vento (wind chill) e a temperatura aparente. Deve ser definido apenas num dispositivo cujas origens sejam sensores exteriores ou uma entidade de meteorologia, e não no dispositivo de uma divisão. Pode ser usada uma entidade de meteorologia."
         },
         "sections": {
           "advanced": {
+            "name": "Opções avançadas",
             "data": {
               "poll": "Ativar Atualização",
               "scan_interval": "Intervalo de atualização (segundos)",
-              "custom_icons": "Usar ícones personalizados"
+              "custom_icons": "Usar ícones personalizados",
+              "temperature_attribute": "Atributo de temperatura (opcional)",
+              "humidity_attribute": "Atributo de humidade (opcional)"
+            },
+            "data_description": {
+              "custom_icons": "Usa os ícones desta integração nos sensores de ponto de orvalho, ponto de congelamento e perceção. Se for desativado, são usados os ícones normais do Home Assistant.",
+              "temperature_attribute": "Atributo do sensor de temperatura que tem o valor, em vez do seu estado. Não é necessário para entidades de meteorologia e de climatização.",
+              "humidity_attribute": "Atributo do sensor de humidade que tem o valor, em vez do seu estado. Não é necessário para entidades de meteorologia e de climatização."
             }
           }
         }
@@ -30,23 +59,52 @@
     },
     "error": {
       "temperature_not_found": "Sensor de temperatura não encontrado",
-      "humidity_not_found": "Sensor de humidade não encontrado"
+      "humidity_not_found": "Sensor de humidade não encontrado",
+      "pressure_not_found": "Sensor de pressão não encontrado",
+      "temperature_attribute_not_found": "A origem da temperatura não tem nenhum atributo com este nome; consulte as opções avançadas",
+      "humidity_attribute_not_found": "A origem da humidade não tem nenhum atributo com este nome; consulte as opções avançadas",
+      "outdoor_temperature_not_found": "Sensor de temperatura exterior não encontrado",
+      "outdoor_humidity_not_found": "Sensor de humidade exterior não encontrado",
+      "outdoor_incomplete": "É preciso escolher os dois sensores exteriores, de temperatura e de humidade, ou nenhum",
+      "outdoor_same_as_indoor": "Os sensores exteriores têm de ser diferentes dos sensores interiores",
+      "wind_speed_not_found": "Sensor de velocidade do vento não encontrado",
+      "pressure_unit_invalid": "A unidade do sensor de pressão não é uma unidade de pressão conhecida pelo Home Assistant, como hPa ou mbar. Um sensor de modelo (template) pode convertê-la",
+      "wind_speed_unit_invalid": "A unidade do sensor de velocidade do vento não é uma unidade de velocidade conhecida pelo Home Assistant, como km/h ou m/s. Um sensor de modelo (template) pode convertê-la"
     },
     "step": {
       "user": {
         "title": "Definições de Conforto Térmico",
         "data": {
-          "name": "Nome",
+          "name": "Nome do dispositivo",
           "temperature_sensor": "Sensor de Temperatura",
-          "humidity_sensor": "Sensor de Humidade"
+          "humidity_sensor": "Sensor de Humidade",
+          "outdoor_temperature_sensor": "Sensor de temperatura exterior (opcional)",
+          "outdoor_humidity_sensor": "Sensor de humidade exterior (opcional)",
+          "pressure_sensor": "Sensor de pressão (opcional)",
+          "wind_speed_sensor": "Sensor de velocidade do vento (opcional)"
+        },
+        "data_description": {
+          "name": "Usado como nome do dispositivo e como prefixo dos nomes dos sensores, por exemplo o nome da divisão.",
+          "outdoor_temperature_sensor": "Juntamente com o sensor de humidade exterior, são criados os sensores que comparam a divisão com o ar exterior: o excesso de humidade e os sensores de ventilação. Pode ser usada uma entidade de meteorologia.",
+          "outdoor_humidity_sensor": "Juntamente com o sensor de temperatura exterior, são criados os sensores que comparam a divisão com o ar exterior. Pode ser usada uma entidade de meteorologia.",
+          "wind_speed_sensor": "O vento no local dos sensores de temperatura e humidade acima, ou seja, no exterior. Com ele são calculados o arrefecimento pelo vento (wind chill) e a temperatura aparente. Deve ser definido apenas num dispositivo cujas origens sejam sensores exteriores ou uma entidade de meteorologia, e não no dispositivo de uma divisão. Pode ser usada uma entidade de meteorologia."
         },
         "sections": {
           "advanced": {
+            "name": "Opções avançadas",
             "data": {
               "poll": "Ativar Atualização",
               "scan_interval": "Intervalo de atualização (segundos)",
               "custom_icons": "Usar ícones personalizados",
-              "enabled_sensors": "Sensores ligados"
+              "enabled_sensors": "Sensores ligados",
+              "temperature_attribute": "Atributo de temperatura (opcional)",
+              "humidity_attribute": "Atributo de humidade (opcional)"
+            },
+            "data_description": {
+              "custom_icons": "Usa os ícones desta integração nos sensores de ponto de orvalho, ponto de congelamento e perceção. Se for desativado, são usados os ícones normais do Home Assistant.",
+              "temperature_attribute": "Atributo do sensor de temperatura que tem o valor, em vez do seu estado. Não é necessário para entidades de meteorologia e de climatização.",
+              "humidity_attribute": "Atributo do sensor de humidade que tem o valor, em vez do seu estado. Não é necessário para entidades de meteorologia e de climatização.",
+              "enabled_sensors": "Os sensores que não forem selecionados são criados na mesma, mas ficam desativados. Podem ser ativados mais tarde nas definições da entidade."
             }
           }
         }
@@ -62,7 +120,7 @@
         "name": "Ponto de orvalho"
       },
       "dew_point_perception": {
-        "name": "Percepção do ponto de orvalho",
+        "name": "Perceção do ponto de orvalho",
         "state": {
           "dry": "Um pouco seco para alguns",
           "very_comfortable": "Muito confortável",
@@ -93,17 +151,21 @@
         "name": "Índice de Humidade (humidex)"
       },
       "humidex_perception": {
-        "name": "Percepção ao Índice de Humidade",
+        "name": "Perceção do índice de humidade",
         "state": {
           "comfortable": "Confortável",
           "noticable_discomfort": "Algum desconforto",
           "evident_discomfort": "Desconforto evidente",
           "great_discomfort": "Grande desconforto, evitar esforços",
           "dangerous_discomfort": "Desconforto perigoso",
-          "heat_stroke": "Posibilidade de insolação"
+          "heat_stroke": "Possibilidade de insolação"
         }
       },
+      "moist_air_enthalpy": {
+        "name": "Entalpia do ar húmido"
+      },
       "relative_strain_perception": {
+        "name": "Perceção do índice de esforço relativo",
         "state": {
           "outside_calculable_range": "Fora do intervalo de cálculo",
           "comfortable": "Confortável",
@@ -114,6 +176,7 @@
         }
       },
       "summer_scharlau_perception": {
+        "name": "Perceção de Scharlau de verão",
         "state": {
           "outside_calculable_range": "Fora do intervalo de cálculo",
           "comfortable": "Confortável",
@@ -123,6 +186,7 @@
         }
       },
       "winter_scharlau_perception": {
+        "name": "Perceção de Scharlau de inverno",
         "state": {
           "outside_calculable_range": "Fora do intervalo de cálculo",
           "comfortable": "Confortável",
@@ -131,7 +195,11 @@
           "highly_uncomfortable": "Muito desconfortável"
         }
       },
+      "summer_simmer_index": {
+        "name": "Índice Summer Simmer"
+      },
       "summer_simmer_perception": {
+        "name": "Perceção do índice Summer Simmer",
         "state": {
           "cool": "Frio",
           "slightly_cool": "Ligeiramente fresco",
@@ -141,10 +209,14 @@
           "extremely_warm": "Extremamente quente",
           "danger_of_heatstroke": "Perigo de insolação",
           "extreme_danger_of_heatstroke": "Perigo extremo de insolação",
-          "circulatory_collapse_imminent": "Colapso circulatório eminente"
+          "circulatory_collapse_imminent": "Colapso circulatório iminente"
         }
       },
+      "thoms_discomfort_index": {
+        "name": "Índice de desconforto de Thom"
+      },
       "thoms_discomfort_perception": {
+        "name": "Perceção do índice de desconforto de Thom",
         "state": {
           "no_discomfort": "Sem desconforto",
           "less_than_half": "Menos de metade da população sente desconforto",
@@ -153,6 +225,41 @@
           "everyone": "Todos sentem desconforto significativo",
           "dangerous": "Perigoso, desconforto muito forte que pode causar insolações"
         }
+      },
+      "wet_bulb_temperature": {
+        "name": "Temperatura de bolbo húmido"
+      },
+      "humidity_ratio": {
+        "name": "Razão de mistura"
+      },
+      "vapor_pressure_deficit": {
+        "name": "Défice de pressão de vapor"
+      },
+      "moisture_excess": {
+        "name": "Excesso de humidade"
+      },
+      "ventilation_advice": {
+        "name": "Conselho de ventilação",
+        "state": {
+          "drier_outside": "Arejar seca a divisão",
+          "similar": "Arejar muda pouco",
+          "more_humid_outside": "Arejar acrescenta humidade",
+          "condensation_risk": "Não arejar: risco de condensação"
+        }
+      },
+      "ventilation_need": {
+        "name": "Necessidade de ventilação",
+        "state": {
+          "above_limit": "Acima do limite",
+          "within_limit": "Dentro do limite",
+          "not_winter": "Não é inverno"
+        }
+      },
+      "wind_chill": {
+        "name": "Arrefecimento pelo vento"
+      },
+      "apparent_temperature": {
+        "name": "Temperatura aparente"
       }
     }
   }
